@@ -62,6 +62,17 @@
   .gview .nav.prev{left:8px;} .gview .nav.next{right:8px;}
   .gcount{position:absolute; bottom:8px; right:8px; background:rgba(0,0,0,.65); color:#fff; font-size:12px; border-radius:999px; padding:2px 9px;}
   .gfallback{padding:26px 14px; text-align:center; color:var(--muted); font-size:14px;}
+  @media (max-width:640px){
+    .grid{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .wgrid{grid-template-columns:repeat(2,1fr); gap:10px;}
+    .scard h3{font-size:12.5px;} .scard .b{padding:8px 9px 10px;}
+    .gcard h3{font-size:12.5px;} .gcard .hd{padding:9px 10px 6px;}
+    .gcard .meta{font-size:11px;} .gcard .ft{padding:8px 10px 10px;}
+    .gcard .links{gap:6px;} .gcard .links a{padding:7px 10px; font-size:12.5px;}
+    .gcard iframe{height:380px;}
+    .gview .nav{width:32px; height:32px; font-size:15px;}
+    .hero h1{font-size:24px;} h2.sec{font-size:19px;}
+  }
   dialog{position:fixed; inset:0; margin:auto; border:none; border-radius:16px; padding:0; max-width:860px; width:calc(100% - 28px); max-height:92vh; overflow:auto;}
   dialog::backdrop{background:rgba(0,0,0,.55);}
   .modal{padding:18px;}
