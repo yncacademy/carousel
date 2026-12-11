@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel Winners Library — by Sifu Yik</title>
+<style>
+  :root{
+    --ink:#1c1e21; --muted:#65676b; --line:#e4e6eb; --bg:#fff7f8; --card:#ffffff;
+    --grad:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink);}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 16px;}
+  header.top{position:sticky; top:0; z-index:20; background:rgba(255,247,248,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
+  header.top .wrap{display:flex; align-items:center; gap:14px; padding-top:12px; padding-bottom:12px;}
+  .logo{font-weight:800; font-size:20px;}
+  .logo span{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .topstats{margin-left:auto; color:var(--muted); font-size:13px; text-align:right;}
+  .hero{padding:28px 0 6px;}
+  .hero h1{font-size:30px; line-height:1.2;}
+  .hero p{color:var(--muted); margin-top:8px; max-width:640px;}
+  h2.sec{font-size:21px; margin:30px 0 6px;}
+  p.secsub{color:var(--muted); font-size:14px; margin-bottom:14px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px;}
+  .chip{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:6px 13px; font-size:13px; cursor:pointer;}
+  .chip.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px;}
+  .scard{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;}
+  .scard:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.08);}
+  .scard img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block; background:#f0f0f0;}
+  .scard .b{padding:10px 12px 12px;}
+  .badge{display:inline-block; font-size:12px; font-weight:700; color:#fff; background:var(--grad); border-radius:999px; padding:2px 8px;}
+  .scard h3{font-size:14px; line-height:1.35; margin:8px 0 4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .meta{font-size:12px; color:var(--muted);}
+  .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0;}
+  .controls input[type=search], .controls select{padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:var(--card);}
+  .controls input[type=search]{flex:1 1 220px;}
+  table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  th,td{padding:10px 12px; text-align:left; font-size:14px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:#fafafa; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); cursor:pointer; user-select:none; white-space:nowrap;}
+  tbody tr{cursor:pointer;}
+  tbody tr:hover{background:#fff2f4;}
+  td.score{font-weight:700; white-space:nowrap;}
+  td .t{font-weight:600; line-height:1.35;}
+  td .c{color:var(--muted); font-size:12px;}
+  .pill{font-size:11px; border:1px solid var(--line); border-radius:999px; padding:1px 7px; white-space:nowrap;}
+  .pill.saved{background:#e7f7ee; border-color:#bfe8cf;}
+  .more{display:block; margin:16px auto 6px; padding:11px 22px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:14px; cursor:pointer;}
+  .count{color:var(--muted); font-size:13px; margin:6px 0 10px;}
+  dialog{border:none; border-radius:16px; padding:0; max-width:860px; width:calc(100% - 28px); max-height:92vh; overflow:auto;}
+  dialog::backdrop{background:rgba(0,0,0,.55);}
+  .modal{padding:18px;}
+  .modal .x{float:right; border:none; background:#f0f0f0; width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer;}
+  .viewer{display:flex; align-items:center; gap:10px; justify-content:center; margin:10px 0;}
+  .viewer img{max-width:min(440px,78vw); width:100%; border-radius:12px; background:#f0f0f0;}
+  .nav{border:1px solid var(--line); background:var(--card); width:40px; height:40px; border-radius:50%; font-size:18px; cursor:pointer; flex:0 0 auto;}
+  .dots{text-align:center; color:var(--muted); font-size:13px;}
+  .links{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;}
+  .links a{padding:9px 14px; border-radius:999px; border:1px solid var(--line); text-decoration:none; color:var(--ink); font-size:14px; background:var(--card);}
+  .links a.primary{background:var(--grad); color:#fff; border:none; font-weight:600;}
+  .embedbox{margin-top:14px;}
+  .embedbox iframe{width:100%; max-width:420px; height:520px; border:1px solid var(--line); border-radius:12px; display:block; margin:0 auto; background:#fff;}
+  .stext{white-space:pre-wrap; background:#fafafa; border:1px solid var(--line); border-radius:12px; padding:12px; font-size:13px; margin-top:12px; max-height:220px; overflow:auto;}
+  footer{color:var(--muted); font-size:12px; padding:34px 0 40px; text-align:center;}
+  @media (max-width:640px){ .hero h1{font-size:24px;} th:nth-child(5),td:nth-child(5){display:none;} }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo">Carousel <span>Winners</span> Library</div>
+  <div class="topstats" id="topstats">Loading…</div>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>The carousels that beat the algorithm.</h1>
+    <p>Every post here outperformed its creator's usual results — ranked by how many times over. Study the winners below, or dig through the full ranked table.</p>
+  </section>
+
+  <h2 class="sec">Showcase — full slide sets</h2>
+  <p class="secsub">These winners are saved in full. Click any card to read every slide.</p>
+  <div class="chips" id="topicChips"></div>
+  <div class="grid" id="showcaseGrid"></div>
+
+  <h2 class="sec">All winners — the full table</h2>
+  <p class="secsub">Every winner we tracked, with both links. Click a row to preview the original Instagram post.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search title or creator…">
+    <select id="fTopic"><option value="">All topics</option></select>
+    <select id="fFormat"><option value="">All formats</option></select>
+    <select id="fSort">
+      <option value="score">Sort: Highest score</option>
+      <option value="likes">Sort: Most likes</option>
+      <option value="slides">Sort: Most slides</option>
+      <option value="newest">Sort: Newest</option>
+    </select>
+  </div>
+  <div class="count" id="rowCount"></div>
+  <table>
+    <thead><tr>
+      <th data-k="score">Score</th><th>Post</th><th>Topic</th><th>Format</th><th>Slides</th><th data-k="likes">Likes</th><th>Status</th>
+    </tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <button class="more" id="moreBtn">Show more</button>
+
+  <footer>Snapshot: December 2026 · Curated by Sifu Yik · Original posts belong to their creators; previews load from Instagram.</footer>
+</div>
+
+<dialog id="dlg"><div class="modal" id="modalBody"></div></dialog>
+
+<script>
+const DATA_BASE_URL = new URLSearchParams(location.search).get('data') ??
+  "https://pub-7e0aee23f79743af9449b767d14cd26f.r2.dev/carousels/";
+let SHOWCASE = [], WINNERS = [], showTopic = "", shown = 100;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtN = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"K" : String(n);
+
+async function load(){
+  const [sc, wn] = await Promise.all([
+    fetch(DATA_BASE_URL + "showcase.json").then(r => r.json()),
+    fetch(DATA_BASE_URL + "winners.json").then(r => r.json()),
+  ]);
+  SHOWCASE = sc; WINNERS = wn;
+  $("#topstats").innerHTML = `${SHOWCASE.length} full slide sets<br>${WINNERS.length.toLocaleString()} winners ranked`;
+  buildChips(); renderShowcase(); buildFilters(); renderTable(true);
+}
+
+function buildChips(){
+  const topics = [...new Set(SHOWCASE.map(s => s.topic))].sort();
+  $("#topicChips").innerHTML = `<button class="chip on" data-t="">All topics</button>` +
+    topics.map(t => `<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("#topicChips").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if(!b) return;
+    document.querySelectorAll("#topicChips .chip").forEach(c => c.classList.toggle("on", c === b));
+    showTopic = b.dataset.t; renderShowcase();
+  });
+}
+
+function renderShowcase(){
+  const list = SHOWCASE.filter(s => !showTopic || s.topic === showTopic);
+  $("#showcaseGrid").innerHTML = list.map(s => `
+    <article class="scard" data-id="${s.id}">
+      <img loading="lazy" src="${DATA_BASE_URL}${s.slide_paths[0]}" alt="${esc(s.title)}">
+      <div class="b">
+        <span class="badge">${s.score}×</span>
+        <h3>${esc(s.title)}</h3>
+        <div class="meta">@${esc(s.creator)} · ${esc(s.topic)}<br>${fmtN(s.likes)} likes · ${s.slide_paths.length} slides</div>
+      </div>
+    </article>`).join("");
+}
+
+function buildFilters(){
+  const topics = [...new Set(WINNERS.map(w => w.topic))].sort();
+  const formats = [...new Set(WINNERS.map(w => w.format))].sort();
+  $("#fTopic").innerHTML += topics.map(t => `<option>${esc(t)}</option>`).join("");
+  $("#fFormat").innerHTML += formats.map(t => `<option>${esc(t)}</option>`).join("");
+  ["q","fTopic","fFormat","fSort"].forEach(id => $("#"+id).addEventListener("input", () => renderTable(true)));
+  $("#moreBtn").addEventListener("click", () => { shown += 100; renderTable(false); });
+}
+
+function filtered(){
+  const q = $("#q").value.toLowerCase(), t = $("#fTopic").value, f = $("#fFormat").value, s = $("#fSort").value;
+  let list = WINNERS.filter(w =>
+    (!t || w.topic === t) && (!f || w.format === f) &&
+    (!q || (w.title + " @" + w.creator).toLowerCase().includes(q)));
+  const by = { score:(a,b)=>(b.score||0)-(a.score||0), likes:(a,b)=>(b.likes||0)-(a.likes||0),
+               slides:(a,b)=>(b.slides||0)-(a.slides||0), newest:(a,b)=>(b.posted||"").localeCompare(a.posted||"") };
+  return list.sort(by[s]);
+}
+
+function renderTable(reset){
+  if(reset) shown = 100;
+  const list = filtered();
+  $("#rowCount").textContent = `${list.length.toLocaleString()} winners`;
+  $("#tbody").innerHTML = list.slice(0, shown).map(w => `
+    <tr data-id="${w.id}">
+      <td class="score">${w.score}×</td>
+      <td><div class="t">${esc(w.title)}</div><div class="c">@${esc(w.creator)} · ${esc(w.posted)}</div></td>
+      <td>${esc(w.topic)}</td><td>${esc(w.format)}</td><td>${w.slides ?? "—"}</td>
+      <td>${fmtN(w.likes)}</td>
+      <td>${w.has_slides ? '<span class="pill saved">Full slides</span>' : '<span class="pill">IG preview</span>'}</td>
+    </tr>`).join("");
+  $("#moreBtn").style.display = list.length > shown ? "block" : "none";
+}
+
+/* ---------- modal ---------- */
+const dlg = $("#dlg");
+function openDlg(html){ $("#modalBody").innerHTML = html; dlg.showModal(); }
+dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+
+let cur = null, idx = 0;
+function openShowcase(id){
+  cur = SHOWCASE.find(s => s.id === id); if(!cur) return; idx = 0; drawViewer();
+}
+function drawViewer(){
+  const s = cur, total = s.slide_paths.length;
+  openDlg(`
+    <button class="x" onclick="document.querySelector('#dlg').close()">✕</button>
+    <span class="badge">${s.score}×</span>
+    <h3 style="margin:10px 0 4px;">${esc(s.title)}</h3>
+    <div class="meta">@${esc(s.creator)} · ${esc(s.topic)} / ${esc(s.format)} · ${fmtN(s.likes)} likes · ${fmtN(s.comments)} comments · ${esc(s.posted)}</div>
+    <div class="viewer">
+      <button class="nav" id="prevB">‹</button>
+      <img src="${DATA_BASE_URL}${s.slide_paths[idx]}" alt="Slide ${idx+1}">
+      <button class="nav" id="nextB">›</button>
+    </div>
+    <div class="dots">Slide ${idx+1} of ${total}</div>
+    ${s.slide_text && s.slide_text.length ? `<div class="stext">${esc(s.slide_text.join("\n"))}</div>` : ""}
+    <div class="links">
+      <a class="primary" href="${esc(s.ig)}" target="_blank" rel="noopener">Open on Instagram</a>
+      <a href="${esc(s.tc)}" target="_blank" rel="noopener">View source page</a>
+    </div>`);
+  $("#prevB").onclick = () => { idx = (idx - 1 + total) % total; drawViewer(); };
+  $("#nextB").onclick = () => { idx = (idx + 1) % total; drawViewer(); };
+}
+document.addEventListener("keydown", e => {
+  if(!dlg.open || !cur) return;
+  if(e.key === "ArrowLeft") $("#prevB")?.click();
+  if(e.key === "ArrowRight") $("#nextB")?.click();
+});
+
+function openWinner(id){
+  const w = WINNERS.find(x => x.id === id); if(!w) return; cur = null;
+  openDlg(`
+    <button class="x" onclick="document.querySelector('#dlg').close()">✕</button>
+    <span class="badge">${w.score}×</span>
+    <h3 style="margin:10px 0 4px;">${esc(w.title)}</h3>
+    <div class="meta">@${esc(w.creator)} · ${esc(w.topic)} / ${esc(w.format)} · ${w.slides ?? "—"} slides · ${fmtN(w.likes)} likes · ${esc(w.posted)}</div>
+    ${w.has_slides ? `<div class="links"><a class="primary" href="#" id="localBtn">Read all slides here</a></div>` : ""}
+    ${w.ig_embed ? `<div class="embedbox"><iframe src="${esc(w.ig_embed)}" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no" title="Instagram post preview"></iframe></div>` : ""}
+    <div class="links">
+      <a class="primary" href="${esc(w.ig)}" target="_blank" rel="noopener">Open on Instagram</a>
+      <a href="${esc(w.tc)}" target="_blank" rel="noopener">View source page</a>
+    </div>`);
+  const lb = $("#localBtn");
+  if(lb) lb.onclick = e => { e.preventDefault(); openShowcase(id); };
+}
+
+$("#showcaseGrid").addEventListener("click", e => {
+  const card = e.target.closest(".scard"); if(card) openShowcase(card.dataset.id);
+});
+$("#tbody").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-id]"); if(tr) openWinner(tr.dataset.id);
+});
+
+load().catch(err => { $("#topstats").textContent = "Could not load the library data."; console.error(err); });
+</script>
+</body>
+</html>
