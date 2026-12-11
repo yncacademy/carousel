@@ -4,11 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carousel Winners Library — by Sifu Yik</title>
+<script>(function(){try{var t=localStorage.getItem("cw-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <style>
   :root{
     --ink:#1c1e21; --muted:#65676b; --line:#e4e6eb; --bg:#fff7f8; --card:#ffffff;
     --grad:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
   }
+  html[data-theme="dark"]{--ink:#e9ebee; --muted:#a3a8b0; --line:#34373d; --bg:#141518; --card:#1e2025;}
+  html[data-theme="dark"] header.top{background:rgba(20,21,24,.97);}
+  html[data-theme="dark"] th{background:#26282e;}
+  html[data-theme="dark"] tbody tr:hover{background:#26282e;}
+  html[data-theme="dark"] .stext{background:#26282e;}
+  html[data-theme="dark"] .modal .x{background:#34373d; color:var(--ink);}
+  html[data-theme="dark"] .scard img, html[data-theme="dark"] .gview img, html[data-theme="dark"] .viewer img{background:#26282e;}
+  dialog{background:var(--card); color:var(--ink);}
+  .themebtn{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 14px; font-size:13.5px; cursor:pointer; white-space:nowrap;}
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink);}
   .wrap{max-width:1180px; margin:0 auto; padding:0 16px;}
@@ -34,7 +44,7 @@
   .scard h3{font-size:14px; line-height:1.35; margin:8px 0 4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
   .meta{font-size:12px; color:var(--muted);}
   .controls{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0;}
-  .controls input[type=search], .controls select{padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:var(--card);}
+  .controls input[type=search], .controls select{padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; background:var(--card); color:var(--ink);}
   .controls input[type=search]{flex:1 1 220px;}
   table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
   th,td{padding:10px 12px; text-align:left; font-size:14px; border-bottom:1px solid var(--line); vertical-align:top;}
@@ -97,6 +107,7 @@
 <header class="top"><div class="wrap">
   <div class="logo">Carousel <span>Winners</span> Library</div>
   <div class="topstats" id="topstats">Loading…</div>
+  <button class="themebtn" id="themeBtn">☾ Dark</button>
 </div></header>
 
 <div class="wrap">
@@ -150,6 +161,16 @@ const SC_BY_ID = new Map(); const GIDX = new Map();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtN = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"K" : String(n);
+
+const themeBtn = $("#themeBtn");
+const syncThemeBtn = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀ Light" : "☾ Dark"; };
+themeBtn.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  try{ localStorage.setItem("cw-theme", t); }catch(e){}
+  syncThemeBtn();
+});
+syncThemeBtn();
 
 async function load(){
   const [sc, wn] = await Promise.all([
