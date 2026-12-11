@@ -48,7 +48,7 @@
   .pill.saved{background:#e7f7ee; border-color:#bfe8cf;}
   .more{display:block; margin:16px auto 6px; padding:11px 22px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:14px; cursor:pointer;}
   .count{color:var(--muted); font-size:13px; margin:6px 0 10px;}
-  dialog{border:none; border-radius:16px; padding:0; max-width:860px; width:calc(100% - 28px); max-height:92vh; overflow:auto;}
+  dialog{position:fixed; inset:0; margin:auto; border:none; border-radius:16px; padding:0; max-width:860px; width:calc(100% - 28px); max-height:92vh; overflow:auto;}
   dialog::backdrop{background:rgba(0,0,0,.55);}
   .modal{padding:18px;}
   .modal .x{float:right; border:none; background:#f0f0f0; width:34px; height:34px; border-radius:50%; font-size:16px; cursor:pointer;}
@@ -123,7 +123,8 @@ async function load(){
     fetch(DATA_BASE_URL + "showcase.json").then(r => r.json()),
     fetch(DATA_BASE_URL + "winners.json").then(r => r.json()),
   ]);
-  SHOWCASE = sc; WINNERS = wn;
+  const clean = a => a.map(x => ({...x, creator: String(x.creator ?? "").replace(/^@+/, "")}));
+  SHOWCASE = clean(sc); WINNERS = clean(wn);
   $("#topstats").innerHTML = `${SHOWCASE.length} full slide sets<br>${WINNERS.length.toLocaleString()} winners ranked`;
   buildChips(); renderShowcase(); buildFilters(); renderTable(true);
 }
@@ -211,7 +212,7 @@ function drawViewer(){
     ${s.slide_text && s.slide_text.length ? `<div class="stext">${esc(s.slide_text.join("\n"))}</div>` : ""}
     <div class="links">
       <a class="primary" href="${esc(s.ig)}" target="_blank" rel="noopener">Open on Instagram</a>
-      <a href="${esc(s.tc)}" target="_blank" rel="noopener">View source page</a>
+      <a href="https://www.instagram.com/${esc(s.creator)}" target="_blank" rel="noopener">Instagram Profile</a>
     </div>`);
   $("#prevB").onclick = () => { idx = (idx - 1 + total) % total; drawViewer(); };
   $("#nextB").onclick = () => { idx = (idx + 1) % total; drawViewer(); };
@@ -233,7 +234,7 @@ function openWinner(id){
     ${w.ig_embed ? `<div class="embedbox"><iframe src="${esc(w.ig_embed)}" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no" title="Instagram post preview"></iframe></div>` : ""}
     <div class="links">
       <a class="primary" href="${esc(w.ig)}" target="_blank" rel="noopener">Open on Instagram</a>
-      <a href="${esc(w.tc)}" target="_blank" rel="noopener">View source page</a>
+      <a href="https://www.instagram.com/${esc(w.creator)}" target="_blank" rel="noopener">Instagram Profile</a>
     </div>`);
   const lb = $("#localBtn");
   if(lb) lb.onclick = e => { e.preventDefault(); openShowcase(id); };
