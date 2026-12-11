@@ -18,7 +18,8 @@
   html[data-theme="dark"] .modal .x{background:#34373d; color:var(--ink);}
   html[data-theme="dark"] .scard img, html[data-theme="dark"] .gview img, html[data-theme="dark"] .viewer img{background:#26282e;}
   dialog{background:var(--card); color:var(--ink);}
-  .themebtn{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 14px; font-size:13.5px; cursor:pointer; white-space:nowrap;}
+  .themebtn{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:50%; width:38px; height:38px; padding:0; font-size:16px; cursor:pointer; display:grid; place-items:center; flex:none; margin-left:auto;}
+  .top-cta{text-decoration:none; background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); color:#fff; padding:10px 14px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap;}
   *{box-sizing:border-box; margin:0; padding:0;}
   button{font:inherit; color:inherit;}
   html[data-theme="dark"] .chip.on, html[data-theme="dark"] .vbtn.on{background:var(--ink); color:#141518; border-color:var(--ink);}
@@ -29,7 +30,6 @@
   header.top .wrap{display:flex; align-items:center; gap:14px; padding-top:12px; padding-bottom:12px;}
   .logo{font-weight:800; font-size:20px;}
   .logo span{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .topstats{margin-left:auto; color:var(--muted); font-size:13px; text-align:right;}
   .hero{padding:28px 0 6px;}
   .hero h1{font-size:30px; line-height:1.2;}
   .hero p{color:var(--muted); margin-top:8px; max-width:640px;}
@@ -110,8 +110,8 @@
 <body>
 <header class="top"><div class="wrap">
   <div class="logo">Carousel <span>Winners</span> Library</div>
-  <div class="topstats" id="topstats">Loading…</div>
-  <button class="themebtn" id="themeBtn">☾ Dark</button>
+  <button class="themebtn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+  <a class="top-cta" href="https://sifuyik.substack.com/perks/61399cbe-3af9-46b6-929b-dbeaea6d691f" target="_blank" rel="noopener">Upgrade to Seeker</a>
 </div></header>
 
 <div class="wrap">
@@ -167,7 +167,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const fmtN = n => n == null ? "—" : n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"K" : String(n);
 
 const themeBtn = $("#themeBtn");
-const syncThemeBtn = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀ Light" : "☾ Dark"; };
+const syncThemeBtn = () => { themeBtn.textContent = document.documentElement.dataset.theme === "dark" ? "☀" : "☾"; };
 themeBtn.addEventListener("click", () => {
   const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = t;
@@ -184,7 +184,7 @@ async function load(){
   const clean = a => a.map(x => ({...x, creator: String(x.creator ?? "").replace(/^@+/, "")}));
   SHOWCASE = clean(sc); WINNERS = clean(wn);
   SHOWCASE.forEach(s => SC_BY_ID.set(s.id, s));
-  $("#topstats").innerHTML = `${SHOWCASE.length} full slide sets<br>${WINNERS.length.toLocaleString()} winners ranked`;
+
   buildChips(); renderShowcase(); buildFilters(); renderWinners(true);
 }
 
@@ -379,7 +379,7 @@ $("#winnerGrid").addEventListener("click", e => {
   if(hd) openWinner(hd.dataset.open);
 });
 
-load().catch(err => { $("#topstats").textContent = "Could not load the library data."; console.error(err); });
+load().catch(err => { $("#scGrid").innerHTML = '<p class="gfallback">Could not load the library data.</p>'; console.error(err); });
 </script>
 </body>
 </html>
