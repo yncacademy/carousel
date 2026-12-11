@@ -12,7 +12,7 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink);}
   .wrap{max-width:1180px; margin:0 auto; padding:0 16px;}
-  header.top{position:sticky; top:0; z-index:20; background:rgba(255,247,248,.94); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
+  header.top{position:sticky; top:0; z-index:20; background:rgba(255,247,248,.98); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
   header.top .wrap{display:flex; align-items:center; gap:14px; padding-top:12px; padding-bottom:12px;}
   .logo{font-weight:800; font-size:20px;}
   .logo span{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
@@ -70,6 +70,8 @@
     .gcard .meta{font-size:11px;} .gcard .ft{padding:8px 10px 10px;}
     .gcard .links{gap:6px;} .gcard .links a{padding:7px 10px; font-size:12.5px;}
     .gcard iframe{height:380px;}
+    .gcard.embed{grid-column:span 2;}
+    .gcard.embed iframe{height:520px;}
     .gview .nav{width:32px; height:32px; font-size:15px;}
     .hero h1{font-size:24px;} h2.sec{font-size:19px;}
   }
@@ -250,7 +252,7 @@ function gridCard(w){
   } else {
     body = `<div class="gfallback">Preview unavailable — open it on Instagram below.</div>`;
   }
-  return `<article class="gcard">
+  return `<article class="gcard${!s && w.ig_embed ? " embed" : ""}">
     <div class="hd" data-open="${w.id}">
       <span class="badge">${w.score}×</span>
       <h3>${esc(w.title)}</h3>
