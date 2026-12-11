@@ -169,7 +169,7 @@ function renderShowcase(){
       <div class="b">
         <span class="badge">${s.score}×</span>
         <h3>${esc(s.title)}</h3>
-        <div class="meta">@${esc(s.creator)} · ${esc(s.topic)}<br>${fmtN(s.likes)} likes · ${s.slide_paths.length} slides</div>
+        <div class="meta">@${esc(s.creator)} · ${esc(s.topic)}<br>${s.likes == null ? "" : fmtN(s.likes) + " likes · "}${s.slide_paths.length} slides</div>
       </div>
     </article>`).join("");
 }
@@ -204,7 +204,7 @@ function renderTable(reset){
       <td class="score">${w.score}×</td>
       <td><div class="t">${esc(w.title)}</div><div class="c">@${esc(w.creator)} · ${esc(w.posted)}</div></td>
       <td>${esc(w.topic)}</td><td>${esc(w.format)}</td><td>${w.slides ?? "—"}</td>
-      <td>${fmtN(w.likes)}</td>
+      <td>${w.likes == null ? "" : fmtN(w.likes)}</td>
       <td>${w.has_slides ? '<span class="pill saved">Full slides</span>' : '<span class="pill">IG preview</span>'}</td>
     </tr>`).join("");
   $("#moreBtn").style.display = list.length > shown ? "block" : "none";
@@ -243,7 +243,7 @@ function gridCard(w){
     <div class="hd" data-open="${w.id}">
       <span class="badge">${w.score}×</span>
       <h3>${esc(w.title)}</h3>
-      <div class="meta">@${esc(w.creator)} · ${esc(w.topic)} / ${esc(w.format)} · ${fmtN(w.likes)} likes · ${w.slides ?? "—"} slides</div>
+      <div class="meta">@${esc(w.creator)} · ${esc(w.topic)} / ${esc(w.format)} · ${w.likes == null ? "" : fmtN(w.likes) + " likes · "}${w.slides ?? "—"} slides</div>
     </div>
     ${body}
     <div class="ft"><div class="links">
@@ -276,7 +276,7 @@ function drawViewer(){
     <button class="x" onclick="document.querySelector('#dlg').close()">✕</button>
     <span class="badge">${s.score}×</span>
     <h3 style="margin:10px 0 4px;">${esc(s.title)}</h3>
-    <div class="meta">@${esc(s.creator)} · ${esc(s.topic)} / ${esc(s.format)} · ${fmtN(s.likes)} likes · ${fmtN(s.comments)} comments · ${esc(s.posted)}</div>
+    <div class="meta">@${esc(s.creator)} · ${esc(s.topic)} / ${esc(s.format)} · ${s.likes == null ? "" : fmtN(s.likes) + " likes · "}${fmtN(s.comments)} comments · ${esc(s.posted)}</div>
     <div class="viewer">
       <button class="nav" id="prevB">‹</button>
       <img src="${DATA_BASE_URL}${s.slide_paths[idx]}" alt="Slide ${idx+1}">
@@ -303,7 +303,7 @@ function openWinner(id){
     <button class="x" onclick="document.querySelector('#dlg').close()">✕</button>
     <span class="badge">${w.score}×</span>
     <h3 style="margin:10px 0 4px;">${esc(w.title)}</h3>
-    <div class="meta">@${esc(w.creator)} · ${esc(w.topic)} / ${esc(w.format)} · ${w.slides ?? "—"} slides · ${fmtN(w.likes)} likes · ${esc(w.posted)}</div>
+    <div class="meta">@${esc(w.creator)} · ${esc(w.topic)} / ${esc(w.format)} · ${w.slides ?? "—"} slides${w.likes == null ? "" : " · " + fmtN(w.likes) + " likes"} · ${esc(w.posted)}</div>
     ${w.has_slides ? `<div class="links"><a class="primary" href="#" id="localBtn">Read all slides here</a></div>` : ""}
     ${w.ig_embed ? `<div class="embedbox"><iframe src="${esc(w.ig_embed)}" loading="lazy" allowtransparency="true" frameborder="0" scrolling="no" title="Instagram post preview"></iframe></div>` : ""}
     <div class="links">
